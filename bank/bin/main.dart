@@ -99,7 +99,7 @@ int openAccount(List<BankAccount> accounts, int nextAccountNumber) {
     ownerName: ownerName,
     email: email,
     accountType: accountType,
-    balance: 0.0,
+    balance: initialDeposit,
   );
   accounts.add(account);
   print(
@@ -157,7 +157,7 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
         ? AppConstants.depositSuccessMessage
         : AppConstants.withdrawalSuccessMessage,
   );
-  print('New balance: ${formatCurrency(account.balance - amount)}');
+  print('New balance: ${formatCurrency(account.balance)}');
 }
 
 void closeAccount(List<BankAccount> accounts) {
