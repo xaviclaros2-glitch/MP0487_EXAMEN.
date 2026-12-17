@@ -102,7 +102,9 @@ int openAccount(List<BankAccount> accounts, int nextAccountNumber) {
     balance: 0.0,
   );
   accounts.add(account);
-  print('${AppConstants.accountCreatedMessage} Number: ${account.accountNumber}');
+  print(
+    '${AppConstants.accountCreatedMessage} Number: ${account.accountNumber}',
+  );
   return nextAccountNumber + 1;
 }
 
@@ -122,7 +124,9 @@ void showAccountData(List<BankAccount> accounts) {
 void showBalance(List<BankAccount> accounts) {
   final account = promptForAccount(accounts);
   if (account != null) {
-    print('Balance for ${account.accountNumber}: ${formatCurrency(account.balance)}');
+    print(
+      'Balance for ${account.accountNumber}: ${formatCurrency(account.balance)}',
+    );
   }
 }
 
@@ -141,14 +145,18 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
     return;
   }
 
-  final completed = isDeposit ? account.deposit(amount) : account.withdraw(amount);
+  final completed = isDeposit
+      ? account.deposit(amount)
+      : account.withdraw(amount);
   if (!completed) {
     print(AppConstants.insufficientFundsMessage);
     return;
   }
-  print(isDeposit
-      ? AppConstants.depositSuccessMessage
-      : AppConstants.withdrawalSuccessMessage);
+  print(
+    isDeposit
+        ? AppConstants.depositSuccessMessage
+        : AppConstants.withdrawalSuccessMessage,
+  );
   print('New balance: ${formatCurrency(account.balance)}');
 }
 
@@ -160,7 +168,9 @@ void closeAccount(List<BankAccount> accounts) {
     return;
   }
   if (account.balance != 0) {
-    print('Transfer or withdraw the remaining balance before closing this account.');
+    print(
+      'Transfer or withdraw the remaining balance before closing this account.',
+    );
     return;
   }
   account.close();
